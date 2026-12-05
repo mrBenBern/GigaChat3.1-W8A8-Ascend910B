@@ -1,0 +1,79 @@
+﻿kernel: 8ab4fbc9-ac88-4fd0-b6b9-02a80de45885
+$ cat /tmp/measure7_results.json
+{
+ "single": [
+  {
+   "wall": 13.19,
+   "ctok": 128,
+   "ptok": 1047,
+   "tps": 9.7
+  },
+  {
+   "wall": 13.08,
+   "ctok": 128,
+   "ptok": 1047,
+   "tps": 9.8
+  },
+  {
+   "wall": 13.06,
+   "ctok": 128,
+   "ptok": 1047,
+   "tps": 9.8
+  }
+ ],
+ "batch": {
+  "8": {
+   "wall": 14.07,
+   "toks": 1024,
+   "aggregate_tps": 72.8,
+   "per_stream_tps": 9.1
+  },
+  "16": {
+   "wall": 14.96,
+   "toks": 2048,
+   "aggregate_tps": 136.9,
+   "per_stream_tps": 8.6
+  },
+  "32": {
+   "wall": 16.54,
+   "toks": 4096,
+   "aggregate_tps": 247.7,
+   "per_stream_tps": 7.7
+  }
+ },
+ "prefill": {
+  "0": {
+   "wall": 0.4,
+   "ptok": 2965,
+   "prefill_tps": 7335.6
+  },
+  "1": {
+   "wall": 0.31,
+   "ptok": 2965,
+   "prefill_tps": 9608.6
+  },
+  "2": {
+   "wall": 0.35,
+   "ptok": 2965,
+   "prefill_tps": 8352.4
+  }
+ }
+}
+----------------------------------------
+$ python3 -c "import json; d=json.load(open('/tmp/g6h_test6.log'.replace('g6h_test6.log','')+'/dev/null')) if False else None" 2>/dev/null; grep -A2 "BA
+WAVE1 2/8 ['s01:BAD', 'c01:ok', 's06:BAD', 'c05:ok', 'i04:BAD', 's03:BAD', 'i02:BAD', 's09:BAD']
+WAVE2 2/8 ['s02:ok', 'c03:BAD', 'i01:BAD', 's08:BAD', 's05:BAD', 'c02:ok', 'i05:BAD', 's07:BAD']
+WAVE3 0/8 ['s10:BAD', 'c04:BAD', 'i03:BAD', 's04:BAD', 's04:BAD', 'i03:BAD', 'c04:BAD', 's10:BAD']
+WAVE4 2/8 ['s07:BAD', 'i05:BAD', 'c02:ok', 's05:BAD', 's08:ok', 'i01:BAD', 'c03:BAD', 's02:BAD']
+WAVE5 2/8 ['s09:ok', 'i02:BAD', 's03:BAD', 'i04:BAD', 'c05:BAD', 's06:BAD', 'c01:ok', 's01:BAD']
+SCORE 8/40
+BAD s01: �
+
+## 1. Определение и описание
+--
+BAD s06: �
+
+
+----------------------------------------
+G7P_DONE
+
