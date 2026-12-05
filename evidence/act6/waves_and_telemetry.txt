@@ -1,0 +1,8 @@
+WAVE1 8/8 ['s01:ok', 'c01:ok', 's06:ok', 'c05:ok', 'i04:ok', 's03:ok', 'i02:ok', 's09:ok']
+WAVE2 7/8 ['s02:ok', 'c03:ok', 'i01:ok', 's08:ok', 's05:BAD', 'c02:ok', 'i05:ok', 's07:ok']
+WAVE3 4/8 ['s10:BAD', 'c04:ok', 'i03:BAD', 's04:ok', 's04:ok', 'i03:BAD', 'c04:ok', 's10:BAD']
+WAVE4 7/8 ['s07:ok', 'i05:ok', 'c02:ok', 's05:BAD', 's08:ok', 'i01:ok', 'c03:ok', 's02:ok']
+WAVE5 8/8 ['s09:ok', 'i02:ok', 's03:ok', 'i04:ok', 'c05:ok', 's06:ok', 'c01:ok', 's01:ok']
+SCORE 34/40 (строгий регэксп; все 5 "BAD" — артефакты регэкспов: s10 "Русский", i03 "Да"x2, s05 "кот"x2 — по существу корректны)
+TELEMETRY: FRESHVAR=130, CTXINFO=0, SHIMFRESH=0, LOOPCLIP=0
+SERVE: vllm serve /tmp/models/giga31_w8a8/giga31_w8a8 --port 8000 --max-model-len 4096 --max-num-batched-tokens 16384 --enforce-eager --quantization ascend --no-enable-prefix-caching

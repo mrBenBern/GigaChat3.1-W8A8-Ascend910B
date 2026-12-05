@@ -1,0 +1,34 @@
+=== ENV FACTS:"; uname -m; python3 --version; python3 -m pip list 2>/dev/null | grep -iE "^(torch|torch-npu|vllm|transformers|triton-ascend)" 
+=== ENV FACTS:
+aarch64
+Python 3.11.13
+torch                                    2.8.0
+torch_npu                                2.8.0.post5
+torchaudio                               2.8.0
+torchvision                              0.23.0
+transformers                             4.57.4
+vllm                                     0.11.0
+vllm-ascend                              0.11.0
+
+----------------------------------------
+$ echo "=== serve cmd:"; grep -oE "vllm serve.*" /tmp/g6h_test6.log 2>/dev/null | head -1; ps aux | grep "vllm serve" | grep -v grep | head -1 | cut -c1
+=== serve cmd:
+root      241157  5.1  0.0 13019060 1138696 ?    Sl   15:40   0:25 /usr/local/python3.11.13/bin/python3.11 /usr/local/python3.11.13/bin/vllm serve /tmp/models/giga31_w8a8/giga31_w8a8 --port 8000 --max
+
+----------------------------------------
+$ echo "=== SHIM telemetry totals:"; echo "FRESHVAR=$(grep -c FRESHVAR /tmp/serve6.log)"; echo "CTXINFO=$(grep -c CTXINFO /tmp/serve6.log)"; echo "SHIMF
+=== SHIM telemetry totals:
+FRESHVAR=130
+CTXINFO=0
+SHIMFRESH=0
+LOOPCLIP=0
+
+----------------------------------------
+$ echo "=== shim calls head:"; grep -E "SHIM0|SHIM1]" /tmp/serve6.log | head -2
+=== shim calls head:
+[1;36m(EngineCore_DP0 pid=241293)[0;0m [SHIM0] {'calc_type': 'calc_type_first_ring', 'head_num': '32', 'input_layout': 'type_bsnd', 'k_nope': 'T[1053, 32, 128]torch.bfloat16', 'k_rope': 'T[1053, 32, 64]torch.bfloat16', 'kernel_type': 'kernel_type_high_precision', 'kv_head_num': '32', 'mask': 'T[512, 512]torch.bfloat16', 'mask_type': 'mask_type_triu', 'output': 'T[1053, 32, 192]torch.bfloat16', 'pre_out': 'None', 'prev_lse': 'None', 'q_nope': 'T[1053, 32, 128]torch.bfloat16', 'q_rope': 'T[1053, 32, 64]torch.bfloat16', 'qk_scale': '0.14467962580268923', 'seqlen': 'T[1]torch.int32', 'softmax_lse': 'T[32, 1053]torch.float32', 'value': 'T[1053, 32, 192]torch.bfloat16'}
+[1;36m(EngineCore_DP0 pid=241293)[0;0m [SHIM1] {'calc_type': 'calc_type_first_ring', 'head_num': '32', 'input_layout': 'type_bsnd', 'k_nope': 'T[1053, 32, 128]torch.bfloat16', 'k_rope': 'T[1053, 32, 64]torch.bfloat16', 'kernel_type': 'kernel_type_high_precision', 'kv_head_num': '32', 'mask': 'T[512, 512]torch.bfloat16', 'mask_type': 'mask_type_triu', 'output': 'T[1053, 32, 192]torch.bfloat16', 'pre_out': 'None', 'prev_lse': 'None', 'q_nope': 'T[1053, 32, 128]torch.bfloat16', 'q_rope': 'T[1053, 32, 64]torch.bfloat16', 'qk_scale': '0.14467962580268923', 'seqlen': 'T[1]torch.int32', 'softmax_lse': 'T[32, 1053]torch.float32', 'value': 'T[1053, 32, 192]torch.bfloat16'}
+
+----------------------------------------
+G6E9_DONE
+
