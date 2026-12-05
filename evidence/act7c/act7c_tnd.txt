@@ -1,0 +1,39 @@
+﻿kernel: e2efa570-d453-4daa-a4ab-5a5aae7b6a14
+$ grep -rn "prompt_flash_attention" /usr/local/python3.11.13/lib/python3.11/site-packages/vllm_ascend/attention/
+
+------------------------------
+$ sed -n "975,1000p" /usr/local/python3.11.13/lib/python3.11/site-packages/vllm_ascend/attention/mla_v1.py | tr 
+        # [num_blocks, num_kv_heads, block_size, self.kv_lora_rank/self.qk_rope_head_dim]
+        actual_seq_lengths = None
+        if self.enable_kv_nz:
+            k_nope = k_nope.view(-1, self.num_kv_heads,
+                                 self.kv_lora_rank // 16, block_size, 16)
+            k_pe = k_pe.view(-1, self.num_kv_heads,
+                             self.qk_rope_head_dim // 16, block_size, 16)
+            input_layout = "BSND"
+        else:
+            k_nope = k_nope.view(-1, self.num_kv_heads, block_size,
+                                 self.kv_lora_rank)
+            k_pe = k_pe.view(-1, self.num_kv_heads, block_size,
+                             self.qk_rope_head_dim)
+            input_layout = "BNSD"
+
+        if attn_metadata.attn_state in [
+                AscendAttentionState.SpecDecoding,
+                AscendAttentionState.ChunkedPrefill,
+                AscendAttentionState.DecodeOnly,
+        ] and self.speculative_config is not None:
+            # Use TND layout for pure SpecDecoding and SpecDecoding in ChunkedPrefill
+            input_layout = "TND"
+            # [bs * q_seq_len, num_heads_per_rank, dim]
+            # TODO: If the driver is upgraded later, the contiguous function can be deleted.
+            q_nope = q_nope.view(num_tokens, self.num_heads, -1).contiguous()
+            q_pe = q_pe.view(num_tokens, self.num_heads, -1)
+
+------------------------------
+$ grep -rn "MLA_PA" /usr/local/python3.11.13/lib/python3.11/site-packages/vllm_ascend --include="*.py" | grep -v
+/usr/local/python3.11.13/lib/python3.11/site-packages/vllm_ascend/torchair/torchair_mla.py:1053:            # The MLA_PA path will be used as default path in the future, `_npu_paged_attention_mla` will
+
+------------------------------
+G7C_TND3_DONE
+

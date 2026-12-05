@@ -1,0 +1,18 @@
+﻿kernel: e2efa570-d453-4daa-a4ab-5a5aae7b6a14
+$ FIRST=$(grep -an "Traceback" /tmp/serve7cE.log | head -1 | cut -d: -f1); LAST=$(grep -an "async_llm.py:480" /t
+ [ERROR] 2026-12-05-22:59:31 (PID:629, Device:0, RankID:-1) ERR00100 PTA call acl api failed.
+ E89999: Inner Error!
+ E89999: [PID: 629] 2026-12-05-22:59:31.963.200 When layout is TND, not support Page Attention[FUNC:RunBigKernelTilingWithParams][FILE:prompt_flash_attention_tiling.cpp][LINE:3391]
+         TraceBack (most recent call last):
+        FusedInferAttentionScore do tiling failed, ret is -1.
+        Check NnopbaseExecutorDoTiling(executor) failed
+        Check NnopbaseExecutorTilingAndUpdateBinInfo(executor) failed
+        Check NnopbaseExecutorMatchCache(executor) failed
+        Check NnopbaseRunForWorkspace(*executor, workspaceSize) failed
+ 
+[1;36m(EngineCore_DP0 pid=629)[0;0m Process EngineCore_DP0:
+[1;36m(APIServer pid=362)[0;0m ERROR 12-05 22:59:31 [async_llm.py:480] AsyncLLM output_handler failed.
+
+------------------------------
+G7C_SERR4_DONE
+
