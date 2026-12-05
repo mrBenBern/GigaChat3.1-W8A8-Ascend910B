@@ -1,0 +1,6 @@
+[1;36m(APIServer pid=1594)[0;0m INFO:     Application startup complete.
+[1;36m(EngineCore_DP0 pid=1862)[0;0m ERROR 12-05 23:25:39 [patch_core.py:60] Traceback (most recent call last):
+[1;36m(APIServer pid=1594)[0;0m ERROR 12-05 23:25:39 [async_llm.py:480] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=1862)[0;0m Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=1862)[0;0m [rank0]: Traceback (most recent call last):
+RAISE_W8A8 kv-int8

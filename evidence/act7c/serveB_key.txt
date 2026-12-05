@@ -1,0 +1,5 @@
+[1;36m(APIServer pid=2750)[0;0m INFO:     Application startup complete.
+[1;36m(EngineCore_DP0 pid=2887)[0;0m ERROR 12-05 23:36:00 [patch_core.py:60] Traceback (most recent call last):
+[1;36m(APIServer pid=2750)[0;0m ERROR 12-05 23:36:00 [async_llm.py:480] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=2887)[0;0m Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=2887)[0;0m [rank0]: Traceback (most recent call last):

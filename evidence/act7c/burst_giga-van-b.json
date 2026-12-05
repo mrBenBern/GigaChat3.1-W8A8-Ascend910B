@@ -1,0 +1,250 @@
+{
+ "phase": "act7c",
+ "model": "/tmp/models/giga31_w8a8/giga31_w8a8",
+ "tag": "giga-van-b",
+ "greedy": true,
+ "score": 0,
+ "n": 40,
+ "rows": [
+  {
+   "id": "s01",
+   "ok": false,
+   "wall": 1.21,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c01",
+   "ok": false,
+   "wall": 1.21,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s06",
+   "ok": false,
+   "wall": 1.2,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c05",
+   "ok": false,
+   "wall": 1.21,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i04",
+   "ok": false,
+   "wall": 1.2,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s03",
+   "ok": false,
+   "wall": 1.21,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i02",
+   "ok": false,
+   "wall": 1.2,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s09",
+   "ok": false,
+   "wall": 1.21,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s02",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c03",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i01",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s08",
+   "ok": false,
+   "wall": 0.02,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s05",
+   "ok": false,
+   "wall": 0.02,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c02",
+   "ok": false,
+   "wall": 0.02,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i05",
+   "ok": false,
+   "wall": 0.02,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s07",
+   "ok": false,
+   "wall": 0.02,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s10",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c04",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i03",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s04",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s04",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i03",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c04",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s10",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s07",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i05",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c02",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s05",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s08",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i01",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c03",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s02",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s09",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i02",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s03",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "i04",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c05",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s06",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "c01",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  },
+  {
+   "id": "s01",
+   "ok": false,
+   "wall": 0.01,
+   "ans": "ERR HTTP Error 500: Internal Server Error"
+  }
+ ]
+}

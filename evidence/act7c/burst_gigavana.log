@@ -1,0 +1,47 @@
+WAVE1 0/8
+WAVE2 0/8
+WAVE3 0/8
+WAVE4 0/8
+WAVE5 0/8
+SCORE giga-van-a 0/40
+BAD s01: ERR HTTP Error 500: Internal Server Error
+BAD c01: ERR HTTP Error 500: Internal Server Error
+BAD s06: ERR HTTP Error 500: Internal Server Error
+BAD c05: ERR HTTP Error 500: Internal Server Error
+BAD i04: ERR HTTP Error 500: Internal Server Error
+BAD s03: ERR HTTP Error 500: Internal Server Error
+BAD i02: ERR HTTP Error 500: Internal Server Error
+BAD s09: ERR HTTP Error 500: Internal Server Error
+BAD s02: ERR HTTP Error 500: Internal Server Error
+BAD c03: ERR HTTP Error 500: Internal Server Error
+BAD i01: ERR HTTP Error 500: Internal Server Error
+BAD s08: ERR HTTP Error 500: Internal Server Error
+BAD s05: ERR HTTP Error 500: Internal Server Error
+BAD c02: ERR HTTP Error 500: Internal Server Error
+BAD i05: ERR HTTP Error 500: Internal Server Error
+BAD s07: ERR HTTP Error 500: Internal Server Error
+BAD s10: ERR HTTP Error 500: Internal Server Error
+BAD c04: ERR HTTP Error 500: Internal Server Error
+BAD i03: ERR HTTP Error 500: Internal Server Error
+BAD s04: ERR HTTP Error 500: Internal Server Error
+BAD s04: ERR HTTP Error 500: Internal Server Error
+BAD i03: ERR HTTP Error 500: Internal Server Error
+BAD c04: ERR HTTP Error 500: Internal Server Error
+BAD s10: ERR HTTP Error 500: Internal Server Error
+BAD s07: ERR HTTP Error 500: Internal Server Error
+BAD i05: ERR HTTP Error 500: Internal Server Error
+BAD c02: ERR HTTP Error 500: Internal Server Error
+BAD s05: ERR HTTP Error 500: Internal Server Error
+BAD s08: ERR HTTP Error 500: Internal Server Error
+BAD i01: ERR HTTP Error 500: Internal Server Error
+BAD c03: ERR HTTP Error 500: Internal Server Error
+BAD s02: ERR HTTP Error 500: Internal Server Error
+BAD s09: ERR HTTP Error 500: Internal Server Error
+BAD i02: ERR HTTP Error 500: Internal Server Error
+BAD s03: ERR HTTP Error 500: Internal Server Error
+BAD i04: ERR HTTP Error 500: Internal Server Error
+BAD c05: ERR HTTP Error 500: Internal Server Error
+BAD s06: ERR HTTP Error 500: Internal Server Error
+BAD c01: ERR HTTP Error 500: Internal Server Error
+BAD s01: ERR HTTP Error 500: Internal Server Error
+BURST7C_DONE

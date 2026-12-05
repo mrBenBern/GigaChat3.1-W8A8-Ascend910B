@@ -1,0 +1,30 @@
+DONE giga31c_22 left= 11
+DONE giga31c_23 left= 10
+DONE giga31c_29 left= 9
+DONE giga31c_25 left= 8
+DONE giga31c_26 left= 7
+DONE giga31c_30 left= 6
+DONE giga31c_31 left= 5
+DONE giga31c_32 left= 4
+DONE giga31c_28 left= 3
+DONE giga31c_27 left= 2
+DONE giga31c_36 left= 1
+DONE giga31c_37 left= 0
+DONE giga31c_35 left= 0
+DONE giga31c_33 left= 0
+DONE giga31c_34 left= 0
+DONE giga31c_41 left= 0
+DONE giga31c_40 left= 0
+DONE giga31c_39 left= 0
+DONE giga31c_38 left= 0
+LFS6_CHUNKS_OK
+TAR SHA256 f5551738e672010b861077540f39ba8b9cae144601679a3c2530322ae827a28b
+EXTRACTED 1
+TOK config.json 1286
+TOK generation_config.json 131
+TOK tokenizer.json 10680800
+TOK tokenizer_config.json 2932
+TOK special_tokens_map.json 276
+TOK chat_template.jinja 17493
+LFS6_ALL_DONE
+LFS6_CHAIN_DONE

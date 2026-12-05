@@ -1,0 +1,5 @@
+OK tokenizer.json 7.0MB 20s
+OK tokenizer_config.json 0.0MB 1s
+FAIL vocab.json HTTP Error 404: Not Found
+FAIL merges.txt HTTP Error 404: Not Found
+R1FETCH_DONE
