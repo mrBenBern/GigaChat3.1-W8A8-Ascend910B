@@ -1,0 +1,41 @@
+﻿kernel: 909e3edb-c3e2-49b9-8eed-78fb05651eac
+$ grep -a "CTXR" /tmp/serveA.log | head -30
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+[1;36m(EngineCore_DP0 pid=2997)[0;0m [CTXR B1] merged=True prev_fin=True lse_ht_fin=True
+
+----------------------------------------
+$ echo "SCORE:"; grep "SCORE" /tmp/g6h_test6.log
+SCORE:
+SCORE 7/40
+
+----------------------------------------
+G7U5_DONE
+

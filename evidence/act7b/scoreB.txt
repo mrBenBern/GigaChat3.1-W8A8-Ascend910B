@@ -1,0 +1,34 @@
+﻿kernel: 909e3edb-c3e2-49b9-8eed-78fb05651eac
+$ grep -E "SCORE|WAVE" /tmp/g6h_test6.log | head -8
+WAVE1 8/8 ['s01:ok', 'c01:ok', 's06:ok', 'c05:ok', 'i04:ok', 's03:ok', 'i02:ok', 's09:ok']
+WAVE2 6/8 ['s02:ok', 'c03:BAD', 'i01:ok', 's08:ok', 's05:BAD', 'c02:ok', 'i05:ok', 's07:ok']
+WAVE3 4/8 ['s10:BAD', 'c04:ok', 'i03:BAD', 's04:ok', 's04:ok', 'i03:BAD', 'c04:ok', 's10:BAD']
+WAVE4 7/8 ['s07:ok', 'i05:ok', 'c02:ok', 's05:BAD', 's08:ok', 'i01:ok', 'c03:ok', 's02:ok']
+WAVE5 7/8 ['s09:BAD', 'i02:ok', 's03:ok', 'i04:ok', 'c05:ok', 's06:ok', 'c01:ok', 's01:ok']
+SCORE 32/40
+
+----------------------------------------
+$ grep -a "BAD" /tmp/g6h_test6.log | head -8
+WAVE2 6/8 ['s02:ok', 'c03:BAD', 'i01:ok', 's08:ok', 's05:BAD', 'c02:ok', 'i05:ok', 's07:ok']
+WAVE3 4/8 ['s10:BAD', 'c04:ok', 'i03:BAD', 's04:ok', 's04:ok', 'i03:BAD', 'c04:ok', 's10:BAD']
+WAVE4 7/8 ['s07:ok', 'i05:ok', 'c02:ok', 's05:BAD', 's08:ok', 'i01:ok', 'c03:ok', 's02:ok']
+WAVE5 7/8 ['s09:BAD', 'i02:ok', 's03:ok', 'i04:ok', 'c05:ok', 's06:ok', 'c01:ok', 's01:ok']
+BAD c03: \.
+BAD s05: кот
+BAD s10: слово.
+BAD i03: Да
+
+----------------------------------------
+$ echo "CTXINFO=$(grep -ac CTXINFO /tmp/serveB.log) FRESHVAR=$(grep -ac FRESHVAR /tmp/serveB.log)"; grep -a "Prefix cache hit rate" /tmp/serveB.log | ta
+CTXINFO=0 FRESHVAR=130
+[1;36m(APIServer pid=4033)[0;0m INFO 12-05 21:12:11 [loggers.py:127] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 95.3%
+
+----------------------------------------
+$ cp /tmp/g6h_test6.log /tmp/test6_results.json /tmp/serveB.log /tmp/measure7_results.json /tmp/evidence7/ 2>/dev/null; cd /tmp && tar -cf evidence7b.ta
+
+[ERR] tar: evidence7: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+
+----------------------------------------
+G7Z5_DONE
+
