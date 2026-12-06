@@ -1,0 +1,9 @@
+[1;36m(EngineCore_DP0 pid=1051)[0;0m ERROR 12-06 17:50:04 [patch_core.py:58] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=1051)[0;0m ERROR 12-06 17:50:04 [patch_core.py:58] RuntimeError: npu_moe_gating_top_k:../third_party/op-plugin/op_plugin/ops/opapi/MoeGatingTopKKernelNpuOpApi.cpp:48 NPU function error: call aclnnMoeGatingTopK failed, error code is 561002
+[1;36m(EngineCore_DP0 pid=1051)[0;0m ERROR 12-06 17:50:04 [patch_core.py:58]        MoeGatingTopK do tiling failed, ret is -1.
+[1;36m(EngineCore_DP0 pid=1051)[0;0m Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=1051)[0;0m RuntimeError: npu_moe_gating_top_k:../third_party/op-plugin/op_plugin/ops/opapi/MoeGatingTopKKernelNpuOpApi.cpp:48 NPU function error: call aclnnMoeGatingTopK failed, error code is 561002
+[1;36m(EngineCore_DP0 pid=1051)[0;0m        MoeGatingTopK do tiling failed, ret is -1.
+[1;36m(APIServer pid=784)[0;0m Traceback (most recent call last):
+[1;36m(APIServer pid=784)[0;0m     raise RuntimeError("Engine core initialization failed. "
+[1;36m(APIServer pid=784)[0;0m RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

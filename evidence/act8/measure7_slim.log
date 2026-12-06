@@ -1,0 +1,15 @@
+warmup...
+warmup done
+=== SINGLE x3 (128 tok, ignore_eos) ===
+SINGLE0 wall=12.61 ctok=128 ptok=9 -> 10.1 tok/s
+SINGLE1 wall=12.35 ctok=128 ptok=9 -> 10.4 tok/s
+SINGLE2 wall=12.09 ctok=128 ptok=9 -> 10.6 tok/s
+=== BATCH 8/16/32 (128 tok each, ignore_eos) ===
+BATCH8 wall=12.77 toks=1024 -> aggregate 80.2 tok/s | per-stream ~10.0 tok/s
+BATCH16 wall=13.15 toks=2048 -> aggregate 155.7 tok/s | per-stream ~9.7 tok/s
+BATCH32 wall=13.68 toks=4096 -> aggregate 299.4 tok/s | per-stream ~9.4 tok/s
+=== PREFILL TTFT (длинный промпт, max_tokens=1) ===
+PREFILL0 wall=0.12 ptok=9 -> 76.7 tok/s
+PREFILL1 wall=0.12 ptok=9 -> 78.2 tok/s
+PREFILL2 wall=0.11 ptok=9 -> 78.4 tok/s
+MEASURE7_DONE

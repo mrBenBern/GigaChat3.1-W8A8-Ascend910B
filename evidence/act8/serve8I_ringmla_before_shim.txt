@@ -1,0 +1,11 @@
+# ВАЖНО: лог serve8I.log перезаписан рестартами serve I (v1->v2->v3->v4).
+# Содержимое ниже — ВЕРБАТИМ вывод поллера g8_itrace2 (18:09:59) ДО наложения шима v6d.
+# Контекст: ванильный serve (без шима), первый запрос после startup.
+# Оператор AtbRingMLA = предмет issue vllm-ascend #24161 (MLA 32 головы, v_head_dim 192).
+
+1 frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xb0 (0xffff8f5b48c0 in /usr/local/python3.11.13/lib/python3.11/site-packages/torch/lib/libc10.so)
+1 [1;36m(EngineCore_DP0 pid=2328)[0;0m ERROR 12-06 18:09:59 [patch_core.py:60] RuntimeError: The Inner error is reported as above. The process exits for this inner error, and the current working operator name is AtbRingMLA.
+1 [1;36m(APIServer pid=2192)[0;0m ERROR 12-06 18:09:59 [async_llm.py:480] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+
+# После наложения шима v6d (маршрутизация мимо ring_mla, телеметрия act7b: "ring_left: 0")
+# краш AtbRingMLA не повторялся: serve I поднялся и отработал measure7 (см. measure7_slim_results.txt).
