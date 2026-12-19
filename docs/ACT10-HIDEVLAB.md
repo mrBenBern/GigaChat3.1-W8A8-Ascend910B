@@ -11,7 +11,7 @@
 
 ## Что заработало нативно
 
-- `npu_moe_gating_top_k` (профиль GigaChat: E=64, G=8, kg=4) — **PASS нативно**. Лестница CANN 8.x (561002, шим v8, GE-упор) закрыта обновлением CANN; шим не нужен.
+- `npu_moe_gating_top_k` (профиль GigaChat: E=64, G=8, kg=4) — **PASS нативно**. Блокер 561002 из акта 9 снят обновлением CANN; шим v8 не нужен. Пакетов torchair/npugraph_ex в образе 0.30.0 нет — граф-режим здесь только ACL graph.
 - MLA на 0.30.0 сервится FISA — краш `AtbRingMLAGetWorkspaceSize` из акта №1 на этом стеке не воспроизводится.
 
 ## Четыре патча (дифф 156 строк, `/workspace/patches_910b3_giga.diff` на среде)

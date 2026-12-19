@@ -32,7 +32,7 @@ New stack: vLLM **0.30.0** + vllm-ascend **0.30.0**, CANN **9.2.1**, torch 2.10.
 - **act7**: decode measured — ×1 9.7–9.8 tok/s, batch 8 72.8, batch 16 136.9, batch 32 **247.7 e2e** (~333 tok/s decode phase); prefill 7.3–9.6k tok/s; PC ON under load 8/40 → **`--no-enable-prefix-caching` mandatory for concurrency**.
 - **act7b/7c**: A/B schedulers under PC ON (default 7/40 vs AscendScheduler 32/40); vanilla 0.11.0 + W8A8 + PC ON = hard 500 `NotImplementedError: kv cache int8 ... PrefillCacheHit` (w8a8.py:440) → issue **vllm-ascend #24775** (closed 08.12: the int8-C8 path is legacy, wontfix; workaround = PC OFF).
 - **act8**: torchair on CANN 8.2 blocked by MoE gating `aclnnMoeGatingTopK 561002` (operator supports only group_count=256; GigaChat = 64 experts) + independent `AtbRingMLA` crash repro (#24161); **slim template** 1034→9 tok = **+21 % batch-32 e2e** (247.7 → 299.4 tok/s).
-- **act9**: torch-native MoE gating shim v8.2 (OpenI `MutTechDev/moe-gating-shim`): 561002 fixed in graph capture; the next blocker is platform-level — GE on CANN 8.2.RC2 rejects `AddRmsNormDynamicQuant` (`output_mask`) → needs a newer CANN (closed by act 10).
+- **act9**: torch-native MoE gating shim v8.2 (OpenI `MutTechDev/moe-gating-shim`): 561002 fixed in graph capture; the next blocker is platform-level — GE on CANN 8.2.RC2 rejects `AddRmsNormDynamicQuant` (`output_mask`) → needs a newer CANN (act 10 moved the stack to CANN 9.2.1 / vLLM 0.30.0; torchair packages are absent from that image — graph mode there is ACL graph).
 
 ## Results — act 5 (2026-11-22/23, OpenI tasks 942047 / 942558 / 943225)
 
