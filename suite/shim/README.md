@@ -1,5 +1,6 @@
-
 # GigaChat3.1 W8A8 on Ascend 910B — FIA shim (final, v10)
+
+> **Scope (2026-12-19):** this shim targets the **vllm-ascend 0.11.0/0.13.0 stack only**. On vLLM 0.30.0 / CANN 9.2.1 (HiDevLab 910B3) the native MLA path works — the RingMLA crash does not occur, MLA is served by FISA; four small patches are needed there instead (see `docs/ACT10-HIDEVLAB.md` in the repo root). Do not apply this shim on 0.30.0.
 
 AtbRingMLAGetWorkspaceSize crashes on real prefill (vllm-ascend 0.11.0/0.13.0, CANN 8.3/8.5, torch_npu 2.7.1/2.8.0.post5; on 0.13.0 the crash already fires in profile_run; the shim itself is verified on 0.11.0 only). Consolidated crash record: evidence/crash/README.md.
 Fix = shim installed into vllm_ascend/attention/mla_v1.py (current block: v6; the v1 diff below is kept for reference):
