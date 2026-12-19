@@ -1,13 +1,40 @@
 # GigaChat3.1-10B-A1.8B — W8A8 inference on Ascend 910B
 
-**First publicly documented W8A8 inference of GigaChat3.1-10B-A1.8B (MoE, MIT) on Huawei Ascend 910B** — an attention shim patch for vllm-ascend, a reproducible pipeline, raw evidence, and a full inference act.
+**First publicly documented W8A8 inference of GigaChat3.1-10B-A1.8B (MoE, MIT) on Huawei Ascend 910B** — an attention shim patch for vllm-ascend, a reproducible pipeline, raw evidence, and a full inference act. Act 10 (2026-12-13/14): the same model on the newer **vLLM 0.30.0 / CANN 9.2.1** stack (HiDevLab 910B3) with ACL graph, native MLA, W8A8 int8 re-quantization and MTP — see below and [`docs/ACT10-HIDEVLAB.md`](docs/ACT10-HIDEVLAB.md).
 
 > Hugging Face model: [Bentuzzi/GigaChat3.1-10B-A1.8B-W8A8-Ascend910B](https://huggingface.co/Bentuzzi/GigaChat3.1-10B-A1.8B-W8A8-Ascend910B) · Mirror: [OpenI MutTechDev/onion-openi](https://openi.pcl.ac.cn/MutTechDev/onion-openi)
 > Based on [ai-sage/GigaChat3.1-10B-A1.8B-bf16](https://modelscope.cn/models/ai-sage/GigaChat3.1-10B-A1.8B-bf16) (MIT, © Sber)
 
 **RU TL;DR:** первый публично документированный запуск GigaChat3.1-10B-A1.8B (W8A8, 11 ГБ) на Ascend 910B через открытый стек vLLM + vllm-ascend. Крах родного MLA-оператора обойдён шимом на двух точках вызова (v6), качество закрыто 20/20 контрольными тестами плюс 38/40 при 8 параллельных запросах, детерминизм байт-в-байт, полный акт инференса и все сырые evidence — в этом репозитории.
 
-## Results (2026-11-22/23, OpenI tasks 942047 / 942558 / 943225)
+## Act 10 — second platform: HiDevLab 910B3, vLLM 0.30.0 / CANN 9.2.1 (2026-12-13/14)
+
+New stack: vLLM **0.30.0** + vllm-ascend **0.30.0**, CANN **9.2.1**, torch 2.10.0 + torch_npu 2.10.0.post7, Ascend **910B3** 64 GB, official **FP8-block** checkpoint (`ai-sage/GigaChat3.1-10B-A1.8B`, 12.3 GB). `npu_moe_gating_top_k` (E=64, G=8, kg=4) passes natively; MLA is served by FISA — the RingMLA crash of 0.11.0 does not occur on this stack. Four patches (156-line diff, `/workspace/patches_910b3_giga.diff`): `routed_scaling_factor` 1→1.0; FP8 LUT decode (FP8 casts are unsupported on 910B3 — error 561103); `kv_b_proj` assert → dtype check; FISA cat-branch for `v_head_dim > qk_nope_head_dim` (11 call sites). Full act: [`docs/ACT10-HIDEVLAB.md`](docs/ACT10-HIDEVLAB.md).
+
+| Metric (0.30.0 stack, ACL graph replay) | Value |
+|---|---|
+| Decode ×1 | **103.6 tok/s** (256 tok, 5 runs 99.4–105.4); 1024 tok — 105.1 |
+| Aggregate ×2 / ×4 | 190.1 / **329.5 tok/s** (0 errors) |
+| Prefill | 1572 (1k) → 5745 (4k) → **11 352** (12k) → 9195 (28k) tok/s |
+| Soak 10 min | 612 requests, 0 errors; ≤59 °C; HBM no leak |
+| int8 W8A8 ×1 / ×4 / ×8 / ×32 | 104.2 / 340.9 / 602.5 / **1854 tok/s**, 0 errors (11.9 GB W8A8_DYNAMIC re-quant; config `format: "int-quantized"`, pure upstream) |
+| bf16 @conc32 | 1316 tok/s → int8 +41 % (1854) |
+| MTP K=1 @×1 | 109.1 tok/s (parity; acceptance 0.725 at temp 0) · K=3 = 93.6 (harmful, acceptance collapse) |
+| MTP K=1 @conc32 | bf16 1316→**1767** (+34.3 %) · int8 1854→**2284** (+23 %) → **12.2 ₽/M** (ownership ≈100 ₽/card-hour) < H100-BF16 12.9 |
+| Quality (teacher-forcing, 8268 positions) | argmax agreement **1.000 / 1.000**; mean logP bf16 −1.9419 / int8 −1.9884; ΔPPL ratio 0.9545 (within noise) |
+| Breakable ACLGraph | works: start 75 s, ×1 ~111.8, conc32 1321.6 (parity); + MTP → ERR00007 (`torch_npu` adapter bug — Ascend/pytorch #182) |
+
+`npugraph_ex` never actually compiled (compile hash factors print `enable_npugraph_ex: False` in every log; the path is deprecated). `static_kernel` does not activate on 0.30.0 (RFC #20841: the piecewise path disables it; warmup only in v0.34.0rc1).
+
+## Acts 6–9 — 0.11.0 stack, Dec 5–8 (OpenI)
+
+- **act6**: concurrency-echo root cause = mixed-batch chunked prefill (not the shim, not FIA); `--max-num-batched-tokens 16384` → **40/40** concurrent requests, 0 errors.
+- **act7**: decode measured — ×1 9.7–9.8 tok/s, batch 8 72.8, batch 16 136.9, batch 32 **247.7 e2e** (~333 tok/s decode phase); prefill 7.3–9.6k tok/s; PC ON under load 8/40 → **`--no-enable-prefix-caching` mandatory for concurrency**.
+- **act7b/7c**: A/B schedulers under PC ON (default 7/40 vs AscendScheduler 32/40); vanilla 0.11.0 + W8A8 + PC ON = hard 500 `NotImplementedError: kv cache int8 ... PrefillCacheHit` (w8a8.py:440) → issue **vllm-ascend #24775** (closed 08.12: the int8-C8 path is legacy, wontfix; workaround = PC OFF).
+- **act8**: torchair on CANN 8.2 blocked by MoE gating `aclnnMoeGatingTopK 561002` (operator supports only group_count=256; GigaChat = 64 experts) + independent `AtbRingMLA` crash repro (#24161); **slim template** 1034→9 tok = **+21 % batch-32 e2e** (247.7 → 299.4 tok/s).
+- **act9**: torch-native MoE gating shim v8.2 (OpenI `MutTechDev/moe-gating-shim`): 561002 fixed in graph capture; the next blocker is platform-level — GE on CANN 8.2.RC2 rejects `AddRmsNormDynamicQuant` (`output_mask`) → needs a newer CANN (closed by act 10).
+
+## Results — act 5 (2026-11-22/23, OpenI tasks 942047 / 942558 / 943225)
 
 | Metric | Value |
 |---|---|
@@ -70,23 +97,33 @@ Checkpoint integrity: tar sha256 `f5551738e672010b861077540f39ba8b9cae144601679a
 |---|---|
 | `suite/shim/` | shim blocks (v1 patch, v4, v6), `apply_shim.py`, probes 5g/5h, status README |
 | `openi-suite/` | session scripts g0–g13b, LFS manifest + `RECOVER.md` |
-| `evidence/act5d` … `act5h` | raw evidence per session: test JSONs, SHIM call dumps, mask stats, merge validation, concurrency runs + telemetry, npu-smi, pip freeze |
+| `evidence/act5d` … `act5h`, `act6` … `act8` | raw evidence per session: test JSONs, SHIM call dumps, mask stats, merge validation, concurrency runs + telemetry, npu-smi, pip freeze |
 | `evidence/crash/` | consolidated record of the native-operator crash (stacks, head-count matrix) |
-| `docs/ACT-INFERENCE.md` | полный акт инференса (RU) |
+| `docs/ACT-INFERENCE.md` | полный акт инференса (RU) — act 5, vllm-ascend 0.11.0 |
+| `docs/ACT10-HIDEVLAB.md` | акт 10 — vLLM 0.30.0 / CANN 9.2.1, HiDevLab 910B3: int8 W8A8, ACL graph, MTP, teacher-forcing (RU) |
 | `docs/ECONOMICS-CUSTOMER.md` | customer economics one-pager |
 
 ## Stack pins
 
-torch 2.8.0 · torch_npu 2.8.0.post5 · vllm 0.11.0 · vllm-ascend 0.11.0 (`--no-deps`) · transformers 4.57.4 · CANN 8.5.0 · Ascend 910B 64GB · eager mode, single card
+**0.11.0 stack (act 5–8):** torch 2.8.0 · torch_npu 2.8.0.post5 · vllm 0.11.0 · vllm-ascend 0.11.0 (`--no-deps`) · transformers 4.57.4 · CANN 8.5.0 (then 8.2.RC2) · Ascend 910B 64GB · eager mode, single card
+
+**0.30.0 stack (act 10):** torch 2.10.0 · torch_npu 2.10.0.post7 · vllm 0.30.0 · vllm-ascend 0.30.0 (editable) · triton 3.6.0 (+ascend) · CANN 9.2.1 · Ascend 910B3 64GB · ACL graph replay
 
 ## Limitations
 
-- eager mode (graph mode pending), decode ~10 tps single stream (window-averaged 8–9.3 t/s in evidence serve logs; dedicated benchmark pending)
+**0.11.0 stack (act 5–8):**
+- eager mode, decode ~10 tps single stream (act7: 9.7–9.8 tok/s ×1; batch 32: 247.7 e2e / ~333 tok/s decode phase); graph mode blocked on this stack (torchair 561002 MoE gating; act8–9)
 - prefix caching compatible since shim v4 (2026-11-23): cache-hit answers correct — semantically equal to cold, numerically distinct ~0.007 (two bf16 routes); see `evidence/act5g/`
-- concurrency: with prefix caching ON the batched context merge still corrupts answers (13/40 in an 8-way burst); for concurrent serving use `--no-enable-prefix-caching` (38/40, shim v6); see `evidence/act5h/`
+- concurrency: with prefix caching ON the batched context merge still corrupts answers (13/40 in an 8-way burst); for concurrent serving use `--no-enable-prefix-caching` (38/40, shim v6; 40/40, act6 with `--max-num-batched-tokens 16384`); see `evidence/act5h/`, `evidence/act6/`
 - the shim is verified on vllm-ascend 0.11.0 only; 0.13.0 has identical call-sites but is untested
 - single card, max-model-len 4096
 - quantization ran with `--disable_anti` (see homonym note)
+
+**0.30.0 stack (act 10):**
+- four patches on top of vllm-ascend 0.30.0 are required (see `docs/ACT10-HIDEVLAB.md`); the 0.34.0rc1 upgrade was not validated (0.34 carries the same torch_npu 2.10.0.post7 → ERR00007 stays)
+- MTP: K=1 parity on single stream, +23 % int8 at conc32; K=3 harmful (single-layer head); MTP + Breakable ACLGraph → ERR00007 (torch_npu adapter bug, Ascend/pytorch #182)
+- 256k context only at conc1 (KV 29.3 KB/token → 7.3 GB/stream); prefix caching under batch was not addressed in act 10
+- raw act-10 run artifacts remained on the HiDevLab host (`/workspace`: `patches_910b3_giga.diff`, `int8_bench_results.json`, `tf_*.json`, `breakable_bench.json`, `serve_*.log`), not committed here
 
 ## License
 
@@ -98,3 +135,6 @@ MIT — original model © Sber; W8A8 quantization, patch and evidence © 2026 Mu
 - 2026-11-23 — network note for contributors in CN: direct TLS to github.com may fail from some CN networks (`Empty reply from server`); with a SOCKS5 endpoint use `git -c http.proxy=socks5h://HOST:PORT clone/push …`. OpenI (openi.pcl.ac.cn) is reachable directly from CN.
 - 2026-11-23 — **shim v6: batched prefill smoke** (fresh-varlen TND `sparse_mode=3` + per-request context loop with fp32 log-sum-exp merge): 8 parallel requests with different prompts — **38/40** with `--no-enable-prefix-caching`; with caching ON the context merge still corrupts under batching (13/40). Evidence: `evidence/act5h/` + `suite/shim/shim_block_v6.py`, `probe5h2–6.py`.
 - 2026-11-24 — docs consistency pass: front page updated to the shim v6 state (results, prefix caching, two serve commands, quickstart installs the current shim via `suite/shim/apply_shim.py`), `evidence/crash/README.md` added (consolidated record of the native-operator crash — reproduced live on 0.11.0 and 0.13.0; raw tracebacks were not captured), `docs/ACT-INFERENCE.md` synced with the 5g/5h addenda.
+- 2026-12-05/08 — acts 6–9 on the 0.11.0 stack: 40/40 concurrent via `--max-num-batched-tokens 16384` (act6); decode/prefill throughput measured (act7); W8A8 + prefix-cache `PrefillCacheHit` raise → issue vllm-ascend #24775 (act7c); torchair MoE-gating block 561002 + slim template +21 % (act8); gating shim v8.2 + GE platform blocker (act9).
+- 2026-12-13/14 — **act 10 — HiDevLab 910B3, vLLM 0.30.0 / CANN 9.2.1**: native MLA via 4 patches (156-line diff), ACL graph replay (×1 103.6 tok/s, ×4 329.5, prefill 11 352 @12k); int8 W8A8 re-quant 1854 tok/s @conc32; MTP K=1 parity on stream, +23 % int8 at conc32 (2284 tok/s, 12.2 ₽/M); teacher-forcing agreement 1.000 / ΔPPL ratio 0.9545; Breakable ACLGraph parity, +MTP → ERR00007 (torch_npu adapter bug, Ascend/pytorch #182). See `docs/ACT10-HIDEVLAB.md`.
+- 2026-12-15 — branches `main` and `master` unified (the 05.12 skeleton note from `master` merged into `main`); the OpenI mirror (`MutTechDev/onion-openi` master) synced to the same state.
